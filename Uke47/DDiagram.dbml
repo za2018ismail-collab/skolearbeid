@@ -1,0 +1,84 @@
+Table lantaker {
+lantakerID integer [primary key]
+Navn varchar
+Epost varcher
+}
+Table bok {
+  BokID integer [primary key]
+  Tittal varcher
+  Forfatter varcher
+  Utgivelsesaar integer
+  }
+Table Medlem {
+ MedlemID integer [primary key]
+  Navn varchar
+  Epost varchar
+  Telefon varchar
+ }
+
+Table Medlemskap {
+  MedlemskapID integer [primary key]
+  Type varchar
+  Startdato date
+  Sluttdato date
+  MedlemID integer [not null, ref: > Medlem.MedlemID]
+}
+Table Kunde {
+  KundeID integer [primary key]
+  Navn varchar
+  Epost varchar
+  Telefon varchar
+}
+Table Ansatt {
+  AnsattID integer [primary key]
+  Navn varchar
+AvdelingID integer [not null, ref: > Avdeling.AvdelingID]
+Epost varchar
+}
+Table Sak {
+  SakID integer [primary key]
+  Tittel varchar
+  Status varchar
+  OpprettetDato timestamp
+KundeID integer [not null, ref: > Kunde.KundeID]
+AnsattID integer [not null, ref: > Ansatt.AnsattID]
+}
+Table Avdeling {
+  AvdelingID integer [primary key]
+  Navn varchar
+}
+Table Kategori {
+  KategoriID integer [primary key]
+  Navn varchar
+}
+Table Produkt {
+  ProduktID integer [primary key]
+  Navn varchar
+  Pris decimal
+  KategoriID integer [not null, ref: > Kategori.KategoriID]
+}
+Table Bruker {
+  BrukerID integer [primary key]
+  Brukernavn varchar
+  Rolle varchar
+}
+
+Table Innlegg {
+  InnleggID integer [primary key]
+  Tittel varchar
+  Tekst text
+  BrukerID integer [not null, ref: > Bruker.BrukerID]
+}
+Table Bestilling {
+  BestillingID integer [primary key]
+  Dato date
+  Status varchar
+  KundeID integer [not null, ref: > Kunde.KundeID]
+}
+Ref: "bok"."Tittal" ?>? "bok"."BokID"
+
+Ref: "Kunde"."KundeID" ?<? "Kunde"."Navn"
+
+Ref: "Bruker"."BrukerID" ?<? "Bruker"."Rolle"
+
+Ref: "Ansatt"."AnsattID" ?<? "Ansatt"."Epost"
